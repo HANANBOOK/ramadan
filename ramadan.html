@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="cache.manifest">
+<head>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>عاداتي الرمضانية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+body { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); min-height: 100vh; color: #fff; }
+.app-container { max-width: 480px; margin: 0 auto; min-height: 100vh; background: linear-gradient(180deg, #2d1b4e, #1a1a2e); box-shadow: 0 0 50px rgba(0,0,0,0.5); position: relative; }
+
+.login-screen { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; text-align: center; position: relative; z-index: 10; }
+.lantern { font-size: 4rem; animation: swing 2s ease-in-out infinite; margin-bottom: 1rem; }
+@keyframes swing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.login-screen h1 { font-size: 2.5rem; color: #fbbf24; margin-bottom: 0.5rem; font-weight: 900; }
+.login-screen p { color: #e9d5ff; font-size: 1.2rem; margin-bottom: 2rem; }
+
+.login-form { background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 25px; width: 100%; max-width: 350px; border: 1px solid rgba(255,255,255,0.1); }
+.input-group { margin-bottom: 1.5rem; text-align: right; }
+.input-group label { display: block; color: #e9d5ff; margin-bottom: 0.5rem; font-size: 1rem; }
+.input-group input, .input-group select { 
+    width: 100%; 
+    padding: 1rem; 
+    border-radius: 15px; 
+    border: 2px solid rgba(255,255,255,0.2); 
+    background: rgba(255,255,255,0.1); 
+    color: #fff; 
+    font-size: 1.1rem; 
+    text-align: center;
+    cursor: pointer;
+}
+.input-group input:focus, .input-group select:focus { outline: none; border-color: #fbbf24; }
+
+/* إصلاح مهم: تنسيق الـ select */
+.input-group select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbbf24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: left 1rem center;
+    background-size: 1.5rem;
+    padding-left: 3rem;
+}
+
+.gender-selection { display: flex; gap: 1rem; justify-content: center; margin-bottom: 1.5rem; }
+.gender-option { 
+    background: rgba(255,255,255,0.1); 
+    border: 2px solid transparent; 
+    border-radius: 20px; 
+    padding: 1.5rem; 
+    cursor: pointer; 
+    transition: all 0.3s; 
+    text-align: center; 
+    flex: 1;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+.gender-option:hover { background: rgba(255,255,255,0.15); }
+.gender-option.selected { border-color: #fbbf24; background: rgba(251, 191, 36, 0.2); }
+.gender-option .emoji { font-size: 3rem; display: block; margin-bottom: 0.5rem; pointer-events: none; }
+.gender-option .label { color: white; font-size: 1rem; pointer-events: none; }
+
+.start-btn { 
+    background: linear-gradient(135deg, #f59e0b, #d97706); 
+    color: white; 
+    border: none; 
+    padding: 1rem 3rem; 
+    font-size: 1.3rem; 
+    border-radius: 50px; 
+    cursor: pointer; 
+    transition: all 0.3s; 
+    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4); 
+    font-weight: 700; 
+    width: 100%;
+    opacity: 1;
+}
+.start-btn:hover:not(:disabled) { transform: scale(1.05); }
+.start-btn:disabled { 
+    background: #4b5563; 
+    cursor: not-allowed; 
+    opacity: 0.5;
+    transform: none;
+    box-shadow: none;
+}
+
+.hidden { display: none !important; }
+
+/* باقي التنسيقات... */
+.app-header { background: linear-gradient(135deg, #7c3aed, #6d28d9); color: white; padding: 1.5rem; display: flex; align-items: center; gap: 1rem; border-radius: 0 0 30px 30px; }
+.user-avatar { font-size: 2.5rem; background: rgba(255,255,255,0.2); border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border: 3px solid rgba(255,255,255,0.3); }
+.user-info { flex: 1; }
+.user-name { font-size: 1.2rem; font-weight: 700; }
+.day-badge { background: rgba(251, 191, 36, 0.3); border: 2px solid #fbbf24; border-radius: 15px; padding: 0.3rem 0.8rem; font-size: 0.9rem; color: #fbbf24; font-weight: 700; }
+.progress-bar { width: 100%; height: 8px; background: rgba(255,255,255,0.2); border-radius: 10px; overflow: hidden; margin-top: 0.5rem; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #fbbf24, #f59e0b); width: 0%; transition: width 0.5s ease; border-radius: 10px; }
+
+.welcome-section { text-align: center; padding: 2rem 1rem; color: white; }
+.welcome-characters { display: flex; justify-content: center; gap: 1rem; margin-bottom: 1rem; font-size: 4rem; }
+.welcome-text { font-size: 1.5rem; color: #fbbf24; margin-bottom: 0.5rem; }
+.welcome-name { font-size: 1.8rem; color: white; font-weight: 900; }
+.streak-badge { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem; }
+
+.main-content { padding: 1rem; padding-bottom: 100px; }
+.section-title { color: #fbbf24; margin-bottom: 1.5rem; font-size: 1.3rem; text-align: center; font-weight: 700; }
+
+.ibadat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem; }
+.ibadah-card { background: rgba(255,255,255,0.1); border-radius: 20px; padding: 1.5rem; text-align: center; border: 2px solid transparent; transition: all 0.3s; cursor: pointer; }
+.ibadah-card:hover { transform: translateY(-5px); border-color: #fbbf24; }
+.ibadah-card.completed { background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(5, 150, 105, 0.3)); border-color: #10b981; }
+.ibadah-icon { font-size: 3rem; margin-bottom: 0.5rem; display: block; }
+.ibadah-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
+.ibadah-points { color: #fbbf24; font-size: 0.9rem; font-weight: 700; }
+
+.bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: rgba(26, 26, 46, 0.95); display: flex; justify-content: space-around; padding: 1rem; box-shadow: 0 -4px 20px rgba(0,0,0,0.3); border-radius: 30px 30px 0 0; z-index: 100; border-top: 1px solid rgba(255,255,255,0.1); }
+.nav-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; padding: 0.5rem 1rem; border-radius: 15px; transition: all 0.3s; opacity: 0.5; color: white; }
+.nav-btn.active { opacity: 1; background: rgba(124, 58, 237, 0.3); transform: scale(1.1); }
+
+.activation-options { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(26, 26, 46, 0.98); padding: 1.5rem; border-radius: 30px 30px 0 0; border-top: 2px solid rgba(251, 191, 36, 0.3); z-index: 1000; transform: translateY(100%); transition: transform 0.3s ease; }
+.activation-options.show { transform: translateY(0); }
+.options-title { text-align: center; color: #fbbf24; font-size: 1.2rem; margin-bottom: 1rem; }
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.option-btn { background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); color: white; padding: 1.5rem; border-radius: 15px; cursor: pointer; transition: all 0.3s; text-align: center; }
+.option-btn:hover { background: rgba(251, 191, 36, 0.2); border-color: #fbbf24; }
+.option-btn.scan-btn { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: #fbbf24; }
+.option-icon { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; }
+
+.confirm-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1500; display: none; align-items: center; justify-content: center; padding: 1rem; }
+.confirm-modal.show { display: flex; }
+.confirm-content { background: linear-gradient(180deg, #2d1b4e, #1a1a2e); border-radius: 30px; padding: 2rem; text-align: center; max-width: 350px; width: 100%; border: 2px solid rgba(251, 191, 36, 0.3); animation: popIn 0.3s ease; }
+@keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.confirm-icon { font-size: 4rem; margin-bottom: 1rem; }
+.confirm-title { color: #fbbf24; font-size: 1.5rem; margin-bottom: 0.5rem; }
+.confirm-desc { color: #a78bfa; margin-bottom: 1.5rem; }
+.confirm-buttons { display: flex; gap: 1rem; }
+.btn { flex: 1; padding: 1rem; border: none; border-radius: 15px; cursor: pointer; font-size: 1rem; font-weight: 700; transition: all 0.3s; }
+.btn-primary { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+.btn-secondary { background: rgba(255,255,255,0.1); color: white; border: 2px solid rgba(255,255,255,0.2); }
+
+.activity-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1600; display: none; flex-direction: column; }
+.activity-modal.show { display: flex; }
+.activity-header { padding: 1.5rem; text-align: center; position: relative; }
+.activity-body { flex: 1; padding: 1.5rem; overflow-y: auto; }
+.game-area { background: rgba(255,255,255,0.05); border-radius: 20px; padding: 1.5rem; min-height: 300px; }
+
+.quiz-option { background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); color: white; padding: 1rem; border-radius: 15px; cursor: pointer; transition: all 0.3s; text-align: center; margin-bottom: 0.5rem; width: 100%; }
+.quiz-option:hover { background: rgba(255,255,255,0.2); border-color: #fbbf24; }
+.quiz-option.correct { background: rgba(16, 185, 129, 0.3); border-color: #10b981; }
+.quiz-option.wrong { background: rgba(239, 68, 68, 0.3); border-color: #ef4444; }
+
+.memory-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; max-width: 300px; margin: 0 auto; }
+.memory-card { aspect-ratio: 1; background: linear-gradient(135deg, #7c3aed, #6d28d9); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 2rem; cursor: pointer; transition: all 0.3s; border: 2px solid transparent; }
+.memory-card:hover { transform: scale(1.1); border-color: #fbbf24; }
+.memory-card.flipped { background: linear-gradient(135deg, #f59e0b, #d97706); }
+
+.drag-item { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; padding: 1rem; border-radius: 15px; cursor: pointer; text-align: center; transition: all 0.3s; border: 2px solid transparent; margin: 0.25rem; }
+.drag-item:hover { transform: scale(1.05); border-color: white; }
+.drag-item.selected { background: linear-gradient(135deg, #10b981, #059669); border-color: white; }
+
+.tasbih-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, #064e3b, #065f46); z-index: 1500; display: none; flex-direction: column; padding: 2rem; }
+.tasbih-screen.show { display: flex; }
+.tasbih-header { display: flex; justify-content: space-between; align-items: center; color: white; margin-bottom: 2rem; }
+.tasbih-display { text-align: center; padding: 2rem; }
+.tasbih-count { font-size: 6rem; color: #fbbf24; font-weight: 900; margin-bottom: 2rem; }
+.tasbih-btn { width: 100px; height: 100px; border-radius: 50%; border: none; font-size: 2rem; cursor: pointer; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4); }
+.tasbih-btn:active { transform: scale(0.95); }
+
+.achievements-screen, .settings-screen { padding: 2rem 1rem; padding-bottom: 100px; }
+.achievements-grid { display: grid; gap: 1rem; }
+.achievement-card { background: rgba(255,255,255,0.05); border-radius: 20px; padding: 1.5rem; display: flex; align-items: center; gap: 1rem; border: 1px solid rgba(255,255,255,0.1); }
+.achievement-card.unlocked { background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.3); }
+.achievement-icon { font-size: 3rem; filter: grayscale(100%); opacity: 0.5; }
+.achievement-card.unlocked .achievement-icon { filter: grayscale(0%); opacity: 1; }
+.achievement-info h4 { color: white; margin-bottom: 0.3rem; }
+.achievement-info p { color: #a78bfa; font-size: 0.9rem; }
+
+.settings-card { background: rgba(255,255,255,0.05); border-radius: 20px; padding: 1.5rem; margin-bottom: 1rem; border: 1px solid rgba(255,255,255,0.1); }
+.settings-card h3 { color: #fbbf24; margin-bottom: 1rem; font-size: 1.1rem; }
+.setting-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); color: white; }
+.setting-item:last-child { border-bottom: none; }
+.toggle-switch { width: 50px; height: 26px; background: rgba(255,255,255,0.2); border-radius: 13px; position: relative; cursor: pointer; transition: all 0.3s; }
+.toggle-switch.active { background: #10b981; }
+.toggle-switch::after { content: ''; position: absolute; width: 22px; height: 22px; background: white; border-radius: 50%; top: 2px; right: 2px; transition: all 0.3s; }
+.toggle-switch.active::after { right: 26px; }
+.danger-btn { background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 0.8rem 1.5rem; border-radius: 15px; cursor: pointer; width: 100%; font-size: 1rem; transition: all 0.3s; }
+.danger-btn:hover { background: rgba(239, 68, 68, 0.3); }
+
+.eid-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #059669, #047857, #065f46); z-index: 5000; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; text-align: center; overflow: hidden; }
+.eid-screen.show { display: flex; }
+.eid-title { font-size: 3.5rem; color: #fbbf24; font-weight: 900; margin-bottom: 1rem; text-shadow: 0 4px 20px rgba(0,0,0,0.3); animation: eid-bounce 2s infinite; }
+@keyframes eid-bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.eid-subtitle { font-size: 1.8rem; color: white; margin-bottom: 2rem; }
+.eid-stats { background: rgba(255,255,255,0.1); border-radius: 25px; padding: 2rem; margin-bottom: 2rem; backdrop-filter: blur(10px); border: 2px solid rgba(251, 191, 36, 0.3); }
+.eid-stat-item { display: flex; justify-content: space-between; margin-bottom: 1rem; color: white; font-size: 1.2rem; }
+.eid-stat-item:last-child { margin-bottom: 0; padding-top: 1rem; border-top: 2px solid rgba(251, 191, 36, 0.3); font-weight: 700; color: #fbbf24; }
+.eid-btn { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #064e3b; border: none; padding: 1.2rem 3rem; font-size: 1.3rem; border-radius: 50px; cursor: pointer; font-weight: 900; box-shadow: 0 10px 30px rgba(251, 191, 36, 0.4); transition: all 0.3s; margin: 0.5rem; }
+.eid-btn:hover { transform: scale(1.1); }
+.balloon { position: absolute; font-size: 3rem; animation: balloon-float 4s ease-in-out infinite; opacity: 0.8; }
+@keyframes balloon-float { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
+
+.calendar-section { padding: 0 1rem; margin-bottom: 2rem; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); }
+.calendar-day { aspect-ratio: 1; background: rgba(255,255,255,0.1); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s; border: 2px solid transparent; position: relative; }
+.calendar-day:hover { transform: scale(1.1); background: rgba(255,255,255,0.2); }
+.calendar-day.active { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: #fbbf24; box-shadow: 0 0 15px rgba(245, 158, 11, 0.5); }
+.calendar-day.completed { background: linear-gradient(135deg, #10b981, #059669); border-color: #34d399; }
+.calendar-day.future { opacity: 0.4; cursor: not-allowed; }
+.day-number { font-size: 1.2rem; font-weight: 700; color: white; }
+.day-status { font-size: 1.2rem; margin-top: 0.2rem; }
+
+.habits-tree { background: rgba(255,255,255,0.05); border-radius: 25px; padding: 1.5rem; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
+.habits-tree h3 { text-align: center; color: #fbbf24; margin-bottom: 1rem; font-size: 1.2rem; }
+.tree-container { display: flex; flex-direction: column; align-items: center; min-height: 200px; }
+.tree-trunk { font-size: 4rem; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3)); }
+.tree-branches { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: -20px; max-width: 250px; }
+.leaf { font-size: 2rem; filter: grayscale(100%) brightness(0.5); transition: all 0.3s; opacity: 0.5; }
+.leaf.active { filter: grayscale(0%) brightness(1) drop-shadow(0 0 10px rgba(251, 191, 36, 0.8)); opacity: 1; animation: glow-leaf 2s infinite; }
+@keyframes glow-leaf { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+.progress-section { background: rgba(255,255,255,0.05); border-radius: 20px; padding: 1.5rem; margin-bottom: 2rem; }
+
+.floating-emoji { position: fixed; pointer-events: none; animation: float-up 3s ease-out forwards; font-size: 2rem; z-index: 3000; }
+@keyframes float-up { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-100px) scale(1.5); opacity: 0; } }
+.confetti { position: fixed; width: 10px; height: 10px; background: #fbbf24; animation: confetti-fall 3s ease-out forwards; z-index: 3000; }
+@keyframes confetti-fall { 0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="app-container">
+<!-- شاشة تسجيل الدخول -->
+<div class="login-screen" id="loginScreen">
+<div class="lantern">🏮</div>
+<h1>عاداتي الرمضانية</h1>
+<p>طور عاداتك في شهر الخير</p>
+
+<div class="login-form">
+<div class="input-group">
+<label>اسم الطفل</label>
+<input type="text" id="userNameInput" placeholder="اكتب الاسم هنا" maxlength="20">
+</div>
+
+<div class="input-group">
+<label>اختر اليوم (1-30)</label>
+<select id="daySelect">
+<option value="" disabled selected>-- اختر اليوم --</option>
+</select>
+</div>
+
+<div class="gender-selection">
+<!-- إصلاح: استخدام data-attribute بدلاً من onclick -->
+<div class="gender-option" data-gender="boy" id="boyOption">
+<span class="emoji">👦</span>
+<span class="label">ولد</span>
+</div>
+<div class="gender-option" data-gender="girl" id="girlOption">
+<span class="emoji">👧</span>
+<span class="label">بنت</span>
+</div>
+</div>
+
+<button class="start-btn" id="startBtn" disabled>ابدأ رحلتك</button>
+</div>
+</div>
+
+<!-- الصفحة الرئيسية -->
+<div class="home-screen hidden" id="homeScreen">
+<div class="app-header">
+<div class="user-avatar" id="userAvatar">👤</div>
+<div class="user-info">
+<div class="user-name" id="displayName">زائر</div>
+<div class="user-greeting">أهلاً بك في رمضان</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+<div class="day-badge" id="dayBadge">يوم 1</div>
+</div>
+
+<div class="welcome-section">
+<div class="welcome-characters"><span>🌙</span><span>✨</span><span>🕌</span></div>
+<div class="welcome-text">رمضان كريم</div>
+<div class="welcome-name" id="welcomeName">يا صديقي</div>
+<div class="streak-badge" id="streakBadge">🔥 سلسلة: 0 أيام</div>
+</div>
+
+<div class="calendar-section">
+<h3 class="section-title">📅 تقويمك الرمضاني</h3>
+<div class="calendar-grid" id="calendarGrid"></div>
+</div>
+
+<div class="main-content">
+<div class="progress-section">
+<h3 class="section-title">📊 تقدمك اليومي</h3>
+<div class="progress-bar" style="height:20px;margin:1rem 0"><div class="progress-fill" id="dailyProgressFill"></div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;text-align:center">
+<div><div style="font-size:1.5rem;color:#fbbf24;font-weight:900" id="completedCount">0</div><div style="font-size:0.8rem;color:#a78bfa">منجز</div></div>
+<div><div style="font-size:1.5rem;color:#fbbf24;font-weight:900" id="totalPoints">0</div><div style="font-size:0.8rem;color:#a78bfa">نقطة</div></div>
+<div><div style="font-size:1.5rem;color:#fbbf24;font-weight:900" id="remainingCount">10</div><div style="font-size:0.8rem;color:#a78bfa">متبقي</div></div>
+</div>
+</div>
+
+<h3 class="section-title">🎯 اختر عبادتك</h3>
+<div class="ibadat-grid" id="ibadatGrid"></div>
+
+<div class="habits-tree">
+<h3>🌳 شجرة عاداتك</h3>
+<div class="tree-container">
+<div class="tree-trunk">🪵</div>
+<div class="tree-branches" id="treeBranches"></div>
+</div>
+<p style="text-align:center;color:#a78bfa;margin-top:1rem" id="treeStatus">ابدأ بإكمال العبادات</p>
+</div>
+</div>
+</div>
+
+<!-- الإنجازات -->
+<div class="achievements-screen hidden" id="achievementsScreen">
+<h2 class="section-title">🏆 إنجازاتي</h2>
+<div class="achievements-grid" id="achievementsGrid"></div>
+</div>
+
+<!-- الإعدادات -->
+<div class="settings-screen hidden" id="settingsScreen">
+<h2 class="section-title">⚙️ الإعدادات</h2>
+<div class="settings-card">
+<h3>حسابي</h3>
+<div class="setting-item" style="flex-direction:column;align-items:stretch;gap:1rem">
+<button class="danger-btn" onclick="switchUser()">👤 تبديل المستخدم</button>
+<button class="danger-btn" onclick="resetAll()">🗑️ مسح جميع البيانات</button>
+</div>
+</div>
+</div>
+
+<!-- خيارات التفعيل -->
+<div class="activation-options" id="activationOptions">
+<h4 class="options-title">كيف تريد إكمال <span id="selectedIbadahName">العبادة</span>؟</h4>
+<div class="options-grid">
+<button class="option-btn" onclick="activateDirect()"><span class="option-icon">👆</span><div>ضغطة مباشرة</div></button>
+<button class="option-btn scan-btn" onclick="activateScan()"><span class="option-icon">📷</span><div>مسح الباركود</div></button>
+</div>
+</div>
+
+<!-- نافذة التأكيد -->
+<div class="confirm-modal" id="confirmModal">
+<div class="confirm-content">
+<div class="confirm-icon" id="confirmIcon">🕌</div>
+<h3 class="confirm-title" id="confirmTitle">تأكيد العبادة</h3>
+<p class="confirm-desc" id="confirmDesc">هل أكملت هذه العبادة؟</p>
+<div class="confirm-buttons">
+<button class="btn btn-primary" onclick="confirmCompletion()">✅ نعم</button>
+<button class="btn btn-secondary" onclick="closeConfirm()">❌ لا</button>
+</div>
+</div>
+</div>
+
+<!-- نافذة النشاط -->
+<div class="activity-modal" id="activityModal">
+<div class="activity-header" id="activityHeader">
+<button class="close-btn" onclick="closeActivity()" style="position:absolute;left:1rem;top:1rem">✕</button>
+<div style="font-size:3rem;margin-bottom:0.5rem" id="activityIcon">🕌</div>
+<h2 id="activityTitle">عنوان العبادة</h2>
+</div>
+<div class="activity-body">
+<div class="game-area" id="gameArea"></div>
+<button class="btn btn-primary" onclick="completeFromActivity()" style="width:100%;margin-top:1rem">✅ أكملت النشاط</button>
+</div>
+</div>
+
+<!-- المسبحة -->
+<div class="tasbih-screen" id="tasbihScreen">
+<div class="tasbih-header">
+<h2>📿 المسبحة</h2>
+<button class="close-btn" onclick="closeTasbih()">✕</button>
+</div>
+<div class="tasbih-display">
+<div class="tasbih-count" id="tasbihCount">0</div>
+<button class="tasbih-btn" onclick="incrementTasbih()">📿</button>
+<p style="color:#fff;margin-top:2rem;opacity:0.8">اضغط للتسبيح</p>
+</div>
+</div>
+
+<!-- العيد -->
+<div class="eid-screen" id="eidScreen">
+<div class="balloon" style="top:10%;left:10%;animation-delay:0s">🎈</div>
+<div class="balloon" style="top:20%;right:15%;animation-delay:1s">🎈</div>
+<div class="balloon" style="top:5%;left:50%;animation-delay:2s">🎈</div>
+<div class="eid-content">
+<div class="eid-title">🌙 عيد مبارك 🌙</div>
+<div class="eid-subtitle" id="eidUserName">كل عام وأنت بخير</div>
+<div class="eid-stats">
+<div class="eid-stat-item"><span>📅 أيام مكتملة:</span><span id="eidCompletedDays">0/30</span></div>
+<div class="eid-stat-item"><span>✅ إجمالي العبادات:</span><span id="eidTotalHabits">0</span></div>
+<div class="eid-stat-item"><span>📿 مرات الذكر:</span><span id="eidDhikrCount">0</span></div>
+<div class="eid-stat-item"><span>🌟 التقييم:</span><span id="eidRating">بطل رمضان</span></div>
+</div>
+<button class="eid-btn" onclick="shareEid()">📤 مشاركة</button>
+<button class="eid-btn" onclick="restartRamadan()" style="background:rgba(255,255,255,0.2);color:#fff">🔄 إعادة البداية</button>
+</div>
+</div>
+
+<!-- شريط التنقل -->
+<div class="bottom-nav hidden" id="bottomNav">
+<button class="nav-btn active" onclick="showScreen('home')">🏠</button>
+<button class="nav-btn" onclick="showScreen('achievements')">🏆</button>
+<button class="nav-btn" onclick="showTasbih()">📿</button>
+<button class="nav-btn" onclick="showScreen('settings')">⚙️</button>
+</div>
+</div>
+
+<script>
+// ==========================================
+// البيانات والثوابت
+// ==========================================
+const RAMADAN_DAYS = 30;
+
+const ibadat = {
+prayer: { id: 'prayer', icon: '🕌', title: 'الصلاة في وقتها', description: 'حافظ على صلواتك الخمس', color: '#7c3aed', points: 10, game: 'quiz', quiz: { q: 'كم ركعة في صلاة الفجر؟', options: ['ركعتان', 'أربع', 'ثلاث'], correct: 0 }},
+quran: { id: 'quran', icon: '📖', title: 'قراءة القرآن', description: 'اقرأ صفحة من القرآن', color: '#10b981', points: 10, game: 'memory', pairs: ['📖','📖','✨','✨','🌟','🌟','📿','📿','🕋','🕋','🌙','🌙'] },
+charity: { id: 'charity', icon: '🤝', title: 'الصدقة الجارية', description: 'تصدق ولو بابتسامة', color: '#f59e0b', points: 10, game: 'drag', items: ['طعام','ملابس','مال','وقت','علم','ابتسامة'] },
+fasting: { id: 'fasting', icon: '🌙', title: 'صيام رمضان', description: 'صمنا وأفطرنا', color: '#7c3aed', points: 20, game: 'quiz', quiz: { q: 'ما هو وقت الإفطار؟', options: ['عند الغروب','الظهر','الفجر'], correct: 0 }},
+taraweeh: { id: 'taraweeh', icon: '🌃', title: 'صلاة التراويح', description: 'صلِّ التراويح', color: '#8b5cf6', points: 15, game: 'quiz', quiz: { q: 'كم ركعة في التراويح؟', options: ['8 ركعات','2 ركعة','4 ركعات'], correct: 0 }},
+dua: { id: 'dua', icon: '🤲', title: 'الدعاء والذكر', description: 'ادعُ الله', color: '#ec4899', points: 10, game: 'adhkar', adhkar: ['سبحان الله','الحمد لله','الله أكبر','لا حول ولا قوة إلا بالله'] },
+sunnah: { id: 'sunnah', icon: '🌟', title: 'السنن الرواتب', description: 'صلاة السنن', color: '#f59e0b', points: 10, game: 'quiz', quiz: { q: 'قبل أي صلاة نصلي سنتين؟', options: ['الفجر','الظهر','المغرب'], correct: 0 }},
+adhkar: { id: 'adhkar', icon: '📿', title: 'أذكار الصباح والمساء', description: 'حافظ على أذكارك', color: '#059669', points: 10, game: 'tasbih' },
+family: { id: 'family', icon: '👨‍👩‍👧‍👦', title: 'بر الوالدين', description: 'ساعد أهلك', color: '#dc2626', points: 15, game: 'drag', items: ['مساعدة الأم','سماع الأب','خدمة الأهل','إفطار صائم','زيارة الأقارب'] },
+iftar: { id: 'iftar', icon: '🍽️', title: 'إفطار الصائم', description: 'أفطر صائماً', color: '#ea580c', points: 20, game: 'quiz', quiz: { q: 'ما أفضل صدقة في رمضان؟', options: ['إفطار صائم','الصدقة بالمال','بناء مسجد'], correct: 0 }}
+};
+
+let appData = { users: {}, currentUser: null, currentDay: 1, qrMode: false };
+let currentState = { selectedIbadah: null, tasbihCount: 0, selectedGender: null };
+
+// ==========================================
+// إصلاحات أساسية للأحداث
+// ==========================================
+
+// انتظر حتى يحمل الصفحة بالكامل
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('الصفحة جاهزة!');
+    initApp();
+});
+
+function initApp() {
+    // ملء قائمة الأيام
+    const daySelect = document.getElementById('daySelect');
+    for (let i = 1; i <= RAMADAN_DAYS; i++) {
+        const option = document.createElement('option');
+        option.value = i;
+        option.textContent = 'اليوم ' + i;
+        daySelect.appendChild(option);
+    }
+    
+    // إصلاح: إضافة مستمعي الأحداث للجنس
+    document.getElementById('boyOption').addEventListener('click', function() {
+        selectGender('boy');
+    });
+    
+    document.getElementById('girlOption').addEventListener('click', function() {
+        selectGender('girl');
+    });
+    
+    // إصلاح: مستمع لحقل الاسم
+    document.getElementById('userNameInput').addEventListener('input', checkLoginReady);
+    
+    // إصلاح: مستمع لقائمة الأيام
+    daySelect.addEventListener('change', checkLoginReady);
+    
+    // إصلاح: مستمع لزر البدء
+    document.getElementById('startBtn').addEventListener('click', startApp);
+    
+    // تحميل البيانات
+    loadData();
+    
+    // إذا كان هناك مستخدم سابق، املأ البيانات
+    if (appData.currentUser && appData.users[appData.currentUser]) {
+        const user = appData.users[appData.currentUser];
+        document.getElementById('userNameInput').value = user.name;
+        selectGender(user.gender);
+        document.getElementById('daySelect').value = appData.currentDay;
+        checkLoginReady();
+    }
+}
+
+function selectGender(gender) {
+    console.log('تم اختيار الجنس:', gender);
+    currentState.selectedGender = gender;
+    
+    document.getElementById('boyOption').classList.remove('selected');
+    document.getElementById('girlOption').classList.remove('selected');
+    document.getElementById(gender + 'Option').classList.add('selected');
+    
+    checkLoginReady();
+}
+
+function checkLoginReady() {
+    const name = document.getElementById('userNameInput').value.trim();
+    const day = document.getElementById('daySelect').value;
+    const gender = currentState.selectedGender;
+    
+    console.log('التحقق:', { name, day, gender });
+    
+    const isReady = name && day && gender;
+    const btn = document.getElementById('startBtn');
+    btn.disabled = !isReady;
+    
+    if (isReady) {
+        btn.style.opacity = '1';
+        btn.style.background = 'linear-gradient(135deg, #f59e0b, #d97706)';
+    } else {
+        btn.style.opacity = '0.5';
+        btn.style.background = '#4b5563';
+    }
+}
+
+function startApp() {
+    console.log('بدء التطبيق!');
+    
+    const name = document.getElementById('userNameInput').value.trim();
+    const gender = currentState.selectedGender;
+    const selectedDay = parseInt(document.getElementById('daySelect').value);
+    
+    if (!name || !gender || !selectedDay) {
+        alert('الرجاء إكمال جميع البيانات');
+        return;
+    }
+    
+    let user = getCurrentUser();
+    if (!user || user.name !== name) {
+        user = createUser(name, gender);
+        appData.users[user.id] = user;
+        appData.currentUser = user.id;
+    } else {
+        user.gender = gender;
+    }
+    
+    user.lastActiveDay = selectedDay;
+    appData.currentDay = selectedDay;
+    
+    saveData();
+    
+    // الانتقال للشاشة الرئيسية
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('homeScreen').classList.remove('hidden');
+    document.getElementById('bottomNav').classList.remove('hidden');
+    
+    if (selectedDay >= 30) {
+        showEidScreen();
+    } else {
+        initHomeScreen();
+    }
+}
+
+// ==========================================
+// الدوال الأساسية
+// ==========================================
+
+function saveData() {
+    localStorage.setItem('ramadanAppData_v2', JSON.stringify(appData));
+}
+
+function loadData() {
+    const saved = localStorage.getItem('ramadanAppData_v2');
+    if (saved) {
+        appData = JSON.parse(saved);
+        return true;
+    }
+    return false;
+}
+
+function generateId() {
+    return 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+}
+
+function createUser(name, gender) {
+    const userId = generateId();
+    const user = {
+        id: userId,
+        name: name,
+        gender: gender,
+        createdAt: new Date().toISOString(),
+        days: {},
+        totalHabits: 0,
+        totalDhikr: 0,
+        lastActiveDay: 1
+    };
+    
+    for (let i = 1; i <= RAMADAN_DAYS; i++) {
+        const date = new Date();
+        date.setDate(date.getDate() + (i - 1));
+        user.days[i] = {
+            dayNumber: i,
+            date: date.toLocaleDateString('ar-SA'),
+            habits: [],
+            completed: false,
+            tasbihCount: 0
+        };
+    }
+    
+    return user;
+}
+
+function getCurrentUser() {
+    return appData.currentUser ? appData.users[appData.currentUser] : null;
+}
+
+// ==========================================
+// الصفحة الرئيسية
+// ==========================================
+
+function initHomeScreen() {
+    const user = getCurrentUser();
+    if (!user) return;
+    
+    updateUserInfo();
+    initCalendar();
+    initIbadatGrid();
+    initTree();
+    updateProgress();
+}
+
+function updateUserInfo() {
+    const user = getCurrentUser();
+    document.getElementById('displayName').textContent = user.name;
+    document.getElementById('welcomeName').textContent = 'يا ' + user.name;
+    document.getElementById('userAvatar').textContent = user.gender === 'boy' ? '??' : '👧';
+    document.getElementById('dayBadge').textContent = 'يوم ' + appData.currentDay;
+    
+    const hour = new Date().getHours();
+    let greeting = 'أهلاً بك';
+    if (hour < 12) greeting = 'صباح الخير';
+    else if (hour < 18) greeting = 'مساء الخير';
+    else greeting = 'مساء النور';
+    document.querySelector('.user-greeting').textContent = greeting;
+    
+    document.getElementById('streakBadge').textContent = '🔥 سلسلة: ' + calculateStreak() + ' أيام';
+}
+
+function calculateStreak() {
+    const user = getCurrentUser();
+    let streak = 0;
+    for (let i = 1; i <= appData.currentDay; i++) {
+        if (user.days[i] && user.days[i].habits.length >= 3) {
+            streak++;
+        } else if (i < appData.currentDay) {
+            streak = 0;
+        }
+    }
+    return streak;
+}
+
+function initCalendar() {
+    const grid = document.getElementById('calendarGrid');
+    grid.innerHTML = '';
+    const user = getCurrentUser();
+    
+    for (let i = 1; i <= RAMADAN_DAYS; i++) {
+        const dayDiv = document.createElement('div');
+        dayDiv.className = 'calendar-day';
+        dayDiv.innerHTML = '<span class="day-number">' + i + '</span><span class="day-status">⚪</span>';
+        
+        if (i < appData.currentDay) {
+            const dayData = user.days[i];
+            if (dayData && dayData.habits.length >= 3) {
+                dayDiv.classList.add('completed');
+                dayDiv.querySelector('.day-status').textContent = '✅';
+            } else {
+                dayDiv.style.opacity = '0.6';
+                dayDiv.querySelector('.day-status').textContent = '⚠️';
+            }
+        } else if (i === appData.currentDay) {
+            dayDiv.classList.add('active');
+            dayDiv.querySelector('.day-status').textContent = '🌙';
+        } else {
+            dayDiv.classList.add('future');
+            dayDiv.querySelector('.day-status').textContent = '🔒';
+        }
+        
+        dayDiv.addEventListener('click', function() {
+            if (i <= appData.currentDay) showDayDetail(i);
+        });
+        
+        grid.appendChild(dayDiv);
+    }
+}
+
+function initIbadatGrid() {
+    const grid = document.getElementById('ibadatGrid');
+    grid.innerHTML = '';
+    const user = getCurrentUser();
+    const todayHabits = user.days[appData.currentDay].habits;
+    
+    Object.values(ibadat).forEach(function(ibadah) {
+        const isCompleted = todayHabits.includes(ibadah.id);
+        
+        const card = document.createElement('div');
+        card.className = 'ibadah-card' + (isCompleted ? ' completed' : '');
+        
+        card.innerHTML = 
+            '<span class="ibadah-icon">' + ibadah.icon + '</span>' +
+            '<div class="ibadah-name">' + ibadah.title + '</div>' +
+            '<div class="ibadah-points">+' + ibadah.points + ' نقطة</div>' +
+            '<div class="ibadah-status">' + (isCompleted ? '✅ تم' : 'اضغط لإكمال') + '</div>';
+        
+        card.addEventListener('click', function() {
+            selectIbadah(ibadah.id);
+        });
+        
+        grid.appendChild(card);
+    });
+}
+
+function selectIbadah(id) {
+    const user = getCurrentUser();
+    if (user.days[appData.currentDay].habits.includes(id)) {
+        showNotification('✅ أكملت هذه العبادة مسبقاً!');
+        return;
+    }
+    
+    currentState.selectedIbadah = ibadat[id];
+    document.getElementById('selectedIbadahName').textContent = currentState.selectedIbadah.title;
+    document.getElementById('activationOptions').classList.add('show');
+}
+
+function activateDirect() {
+    document.getElementById('activationOptions').classList.remove('show');
+    showActivity(currentState.selectedIbadah);
+}
+
+function activateScan() {
+    document.getElementById('activationOptions').classList.remove('show');
+    showNotification('📷 استخدم تطبيق QR منفصل أو اضغط مباشرة');
+}
+
+// ==========================================
+// الألعاب
+// ==========================================
+
+function showActivity(ibadah) {
+    document.getElementById('activityIcon').textContent = ibadah.icon;
+    document.getElementById('activityTitle').textContent = ibadah.title;
+    document.getElementById('activityHeader').style.background = 'linear-gradient(135deg, ' + ibadah.color + ', #6d28d9)';
+    
+    const area = document.getElementById('gameArea');
+    area.innerHTML = '';
+    
+    switch(ibadah.game) {
+        case 'quiz':
+            setupQuizGame(ibadah, area);
+            break;
+        case 'memory':
+            setupMemoryGame(ibadah, area);
+            break;
+        case 'drag':
+            setupDragGame(ibadah, area);
+            break;
+        case 'tasbih':
+            setupTasbihGame(area);
+            break;
+        case 'adhkar':
+            setupAdhkarGame(ibadah, area);
+            break;
+        default:
+            area.innerHTML = '<p style="color:#a78bfa;text-align:center">✨ أكمل العبادة ثم اضغط الزر أدناه</p>';
+    }
+    
+    document.getElementById('activityModal').classList.add('show');
+}
+
+function setupQuizGame(ibadah, area) {
+    const q = document.createElement('p');
+    q.textContent = ibadah.quiz.q;
+    q.style.cssText = 'color:#fff;margin-bottom:1rem;font-size:1.2rem;text-align:center';
+    area.appendChild(q);
+    
+    ibadah.quiz.options.forEach(function(opt, idx) {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = opt;
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.quiz-option').forEach(function(b) {
+                b.style.pointerEvents = 'none';
+            });
+            
+            if (idx === ibadah.quiz.correct) {
+                btn.classList.add('correct');
+                createFloatingEmojis('✅', 3);
+                setTimeout(completeFromActivity, 1000);
+            } else {
+                btn.classList.add('wrong');
+                document.querySelectorAll('.quiz-option')[ibadah.quiz.correct].classList.add('correct');
+            }
+        });
+        area.appendChild(btn);
+    });
+}
+
+function setupMemoryGame(ibadah, area) {
+    area.innerHTML = '<p style="color:#a78bfa;text-align:center;margin-bottom:1rem">🧠 اضغط على البطاقات المتطابقة</p>';
+    
+    const grid = document.createElement('div');
+    grid.className = 'memory-grid';
+    
+    const shuffled = [...ibadah.pairs].sort(function() { return Math.random() - 0.5; });
+    let flipped = [];
+    let matched = [];
+    
+    shuffled.forEach(function(emoji, index) {
+        const card = document.createElement('div');
+        card.className = 'memory-card';
+        card.textContent = '❓';
+        
+        card.addEventListener('click', function() {
+            if (flipped.length < 2 && !matched.includes(index) && !card.classList.contains('flipped')) {
+                card.textContent = emoji;
+                card.classList.add('flipped');
+                flipped.push({ index: index, emoji: emoji, element: card });
+                
+                if (flipped.length === 2) {
+                    if (flipped[0].emoji === flipped[1].emoji) {
+                        matched.push(flipped[0].index, flipped[1].index);
+                        flipped = [];
+                        if (matched.length === shuffled.length) {
+                            createConfetti();
+                            setTimeout(completeFromActivity, 500);
+                        }
+                    } else {
+                        setTimeout(function() {
+                            flipped.forEach(function(f) {
+                                f.element.textContent = '❓';
+                                f.element.classList.remove('flipped');
+                            });
+                            flipped = [];
+                        }, 1000);
+                    }
+                }
+            }
+        });
+        
+        grid.appendChild(card);
+    });
+    
+    area.appendChild(grid);
+}
+
+function setupDragGame(ibadah, area) {
+    area.innerHTML = '<p style="color:#a78bfa;text-align:center;margin-bottom:1rem">🎯 اختر عنصرين على الأقل</p>';
+    
+    const selected = new Set();
+    const itemsContainer = document.createElement('div');
+    itemsContainer.style.cssText = 'display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center';
+    
+    ibadah.items.forEach(function(item) {
+        const div = document.createElement('div');
+        div.className = 'drag-item';
+        div.textContent = item;
+        
+        div.addEventListener('click', function() {
+            div.classList.toggle('selected');
+            if (selected.has(item)) {
+                selected.delete(item);
+            } else {
+                selected.add(item);
+            }
+            
+            if (selected.size >= 2) {
+                setTimeout(function() {
+                    createFloatingEmojis('✅', 3);
+                    completeFromActivity();
+                }, 500);
+            }
+        });
+        
+        itemsContainer.appendChild(div);
+    });
+    
+    area.appendChild(itemsContainer);
+}
+
+function setupTasbihGame(area) {
+    area.innerHTML = 
+        '<div class="tasbih-display" style="padding:1rem">' +
+        '<div class="tasbih-count" id="gameTasbihCount" style="font-size:4rem">0</div>' +
+        '<button class="tasbih-btn" id="gameTasbihBtn" style="width:80px;height:80px">📿</button>' +
+        '<p style="color:#a78bfa;margin-top:1rem">اضغط 33 مرة</p>' +
+        '</div>';
+    
+    document.getElementById('gameTasbihBtn').addEventListener('click', function() {
+        const countEl = document.getElementById('gameTasbihCount');
+        let count = parseInt(countEl.textContent) + 1;
+        countEl.textContent = count;
+        
+        if (count >= 33) {
+            createConfetti();
+            setTimeout(completeFromActivity, 500);
+        }
+    });
+}
+
+function setupAdhkarGame(ibadah, area) {
+    area.innerHTML = '<p style="color:#a78bfa;text-align:center;margin-bottom:1rem">📿 اضغط 10 مرات</p>';
+    
+    let count = 0;
+    const dhikr = ibadah.adhkar[Math.floor(Math.random() * ibadah.adhkar.length)];
+    
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-primary';
+    btn.style.cssText = 'width:100%;padding:2rem;font-size:1.5rem';
+    btn.innerHTML = dhikr + '<br><span style="font-size:0.8rem">(0/10)</span>';
+    
+    btn.addEventListener('click', function() {
+        count++;
+        btn.innerHTML = dhikr + '<br><span style="font-size:0.8rem">(' + count + '/10)</span>';
+        createFloatingEmojis('📿', 1);
+        
+        if (count >= 10) {
+            createConfetti();
+            setTimeout(completeFromActivity, 500);
+        }
+    });
+    
+    area.appendChild(btn);
+}
+
+function closeActivity() {
+    document.getElementById('activityModal').classList.remove('show');
+}
+
+function completeFromActivity() {
+    closeActivity();
+    completeIbadah();
+}
+
+function closeConfirm() {
+    document.getElementById('confirmModal').classList.remove('show');
+}
+
+function confirmCompletion() {
+    closeConfirm();
+    completeIbadah();
+}
+
+function completeIbadah() {
+    if (!currentState.selectedIbadah) return;
+    
+    const user = getCurrentUser();
+    const todayData = user.days[appData.currentDay];
+    
+    if (todayData.habits.includes(currentState.selectedIbadah.id)) return;
+    
+    todayData.habits.push(currentState.selectedIbadah.id);
+    user.totalHabits += 1;
+    
+    if (todayData.habits.length >= 3) {
+        todayData.completed = true;
+    }
+    
+    saveData();
+    
+    createConfetti();
+    createFloatingEmojis(currentState.selectedIbadah.icon, 5);
+    showNotification('🎉 +' + currentState.selectedIbadah.points + ' نقطة!');
+    
+    initHomeScreen();
+    
+    if (appData.currentDay >= 30 && todayData.completed) {
+        setTimeout(showEidScreen, 1500);
+    }
+    
+    currentState.selectedIbadah = null;
+}
+
+// ==========================================
+// المسبحة
+// ==========================================
+
+function showTasbih() {
+    document.getElementById('tasbihScreen').classList.add('show');
+    updateTasbihDisplay();
+}
+
+function closeTasbih() {
+    document.getElementById('tasbihScreen').classList.remove('show');
+}
+
+function updateTasbihDisplay() {
+    const user = getCurrentUser();
+    const count = user.days[appData.currentDay].tasbihCount || 0;
+    document.getElementById('tasbihCount').textContent = count;
+}
+
+function incrementTasbih() {
+    const user = getCurrentUser();
+    user.days[appData.currentDay].tasbihCount = (user.days[appData.currentDay].tasbihCount || 0) + 1;
+    user.totalDhikr = (user.totalDhikr || 0) + 1;
+    saveData();
+    updateTasbihDisplay();
+    
+    if (user.days[appData.currentDay].tasbihCount % 33 === 0) {
+        createFloatingEmojis('🤲', 3);
+        if (navigator.vibrate) navigator.vibrate(200);
+    }
+}
+
+// ==========================================
+// التنقل والشاشات
+// ==========================================
+
+function showScreen(screen) {
+    document.getElementById('homeScreen').classList.add('hidden');
+    document.getElementById('achievementsScreen').classList.add('hidden');
+    document.getElementById('settingsScreen').classList.add('hidden');
+    
+    if (screen === 'home') {
+        document.getElementById('homeScreen').classList.remove('hidden');
+        initHomeScreen();
+    } else if (screen === 'achievements') {
+        document.getElementById('achievementsScreen').classList.remove('hidden');
+        loadAchievements();
+    } else if (screen === 'settings') {
+        document.getElementById('settingsScreen').classList.remove('hidden');
+    }
+    
+    document.querySelectorAll('.nav-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+}
+
+function loadAchievements() {
+    const grid = document.getElementById('achievementsGrid');
+    grid.innerHTML = '';
+    const user = getCurrentUser();
+    const completedDays = Object.values(user.days).filter(function(d) {
+        return d.completed;
+    }).length;
+    
+    const achievements = [
+        { id: 'first_day', icon: '🌱', title: 'أول يوم', desc: 'أكمل يومك الأول', unlocked: completedDays >= 1 },
+        { id: 'week_warrior', icon: '🌿', title: 'مجاهد الأسبوع', desc: '7 أيام متتالية', unlocked: calculateStreak() >= 7 },
+        { id: 'half_ramadan', icon: '🌳', title: 'نصف رمضان', desc: '15 يوماً', unlocked: completedDays >= 15 },
+        { id: 'ramadan_hero', icon: '🦸', title: 'بطل رمضان', desc: 'الشهر كاملاً', unlocked: completedDays >= 30 },
+        { id: 'habit_master', icon: '📿', title: 'سيد العادات', desc: '50 عبادة', unlocked: user.totalHabits >= 50 },
+        { id: 'dhikr_star', icon: '⭐', title: 'نجم الذكر', desc: '500 تسبيحة', unlocked: user.totalDhikr >= 500 }
+    ];
+    
+    achievements.forEach(function(ach) {
+        const card = document.createElement('div');
+        card.className = 'achievement-card' + (ach.unlocked ? ' unlocked' : '');
+        card.innerHTML = 
+            '<div class="achievement-icon">' + ach.icon + '</div>' +
+            '<div class="achievement-info">' +
+            '<h4>' + ach.title + '</h4>' +
+            '<p>' + ach.desc + '</p>' +
+            '</div>';
+        grid.appendChild(card);
+    });
+}
+
+function showDayDetail(day) {
+    // يمكن إضافة تفاصيل اليوم لاحقاً
+    console.log('تفاصيل اليوم:', day);
+}
+
+function showEidScreen() {
+    const user = getCurrentUser();
+    const completedDays = Object.values(user.days).filter(function(d) {
+        return d.completed;
+    }).length;
+    
+    document.getElementById('eidUserName').textContent = 'كل عام وأنت بخير يا ' + user.name + '!';
+    document.getElementById('eidCompletedDays').textContent = completedDays + '/30';
+    document.getElementById('eidTotalHabits').textContent = user.totalHabits;
+    document.getElementById('eidDhikrCount').textContent = user.totalDhikr || 0;
+    
+    let rating = 'مشارك ⭐';
+    if (completedDays >= 30) rating = 'بطل رمضان الذهبي ⭐⭐⭐⭐⭐';
+    else if (completedDays >= 20) rating = 'بطل رمضان الفضي ⭐⭐⭐⭐';
+    else if (completedDays >= 10) rating = 'بطل رمضان البرونزي ⭐⭐⭐';
+    else if (completedDays >= 5) rating = 'مجتهد ⭐⭐';
+    
+    document.getElementById('eidRating').textContent = rating;
+    document.getElementById('eidScreen').classList.add('show');
+}
+
+function shareEid() {
+    const user = getCurrentUser();
+    const text = '🌙 عيد مبارك! أنا ' + user.name + ' أكملت رمضان ب ' + user.totalHabits + ' عبادة! 🎉';
+    
+    if (navigator.share) {
+        navigator.share({ title: 'عيد مبارك', text: text });
+    } else {
+        alert(text);
+    }
+}
+
+function restartRamadan() {
+    if (confirm('إعادة البداية؟')) {
+        document.getElementById('eidScreen').classList.remove('show');
+        appData.currentDay = 1;
+        const user = getCurrentUser();
+        user.lastActiveDay = 1;
+        saveData();
+        location.reload();
+    }
+}
+
+function switchUser() {
+    if (confirm('تبديل المستخدم؟')) {
+        appData.currentUser = null;
+        saveData();
+        location.reload();
+    }
+}
+
+function resetAll() {
+    if (confirm('مسح جميع البيانات؟')) {
+        localStorage.removeItem('ramadanAppData_v2');
+        location.reload();
+    }
+}
+
+// ==========================================
+// التأثيرات البصرية
+// ==========================================
+
+function initTree() {
+    const branches = document.getElementById('treeBranches');
+    branches.innerHTML = '';
+    const user = getCurrentUser();
+    const todayHabits = user.days[appData.currentDay].habits;
+    const total = Object.keys(ibadat).length;
+    
+    for (let i = 0; i < total; i++) {
+        const leaf = document.createElement('span');
+        leaf.className = 'leaf';
+        leaf.textContent = i < todayHabits.length ? '🍃' : '🌱';
+        if (i < todayHabits.length) leaf.classList.add('active');
+        branches.appendChild(leaf);
+    }
+    
+    document.getElementById('treeStatus').textContent = 'أكملت ' + todayHabits.length + ' من ' + total + ' عبادات اليوم';
+}
+
+function updateProgress() {
+    const user = getCurrentUser();
+    const todayHabits = user.days[appData.currentDay].habits;
+    const total = Object.keys(ibadat).length;
+    
+    document.getElementById('completedCount').textContent = todayHabits.length;
+    document.getElementById('totalPoints').textContent = todayHabits.length * 10;
+    document.getElementById('remainingCount').textContent = total - todayHabits.length;
+    
+    const progress = (todayHabits.length / total) * 100;
+    document.getElementById('dailyProgressFill').style.width = progress + '%';
+    document.getElementById('progressFill').style.width = progress + '%';
+}
+
+function createFloatingEmojis(emoji, count) {
+    for (let i = 0; i < count; i++) {
+        setTimeout(function() {
+            const el = document.createElement('div');
+            el.className = 'floating-emoji';
+            el.textContent = emoji;
+            el.style.left = (Math.random() * window.innerWidth) + 'px';
+            el.style.top = (window.innerHeight / 2) + 'px';
+            document.body.appendChild(el);
+            setTimeout(function() {
+                el.remove();
+            }, 3000);
+        }, i * 200);
+    }
+}
+
+function createConfetti() {
+    const colors = ['#fbbf24', '#f59e0b', '#10b981', '#7c3aed', '#ec4899'];
+    for (let i = 0; i < 30; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = Math.random() * 2 + 's';
+        document.body.appendChild(confetti);
+        setTimeout(function() {
+            confetti.remove();
+        }, 3000);
+    }
+}
+
+function showNotification(msg) {
+    const div = document.createElement('div');
+    div.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;padding:1rem 2rem;border-radius:50px;font-weight:700;z-index:5000;animation:slideDown 0.3s ease';
+    div.textContent = msg;
+    document.body.appendChild(div);
+    setTimeout(function() {
+        div.remove();
+    }, 3000);
+}
+</script>
+</body>
+</html>
+</head>
